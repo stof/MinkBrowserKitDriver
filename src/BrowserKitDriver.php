@@ -780,19 +780,13 @@ class BrowserKitDriver extends CoreDriver
     private function mergeForms(Form $to, Form $from)
     {
         foreach ($from->all() as $name => $field) {
+            // Reflection is used to copy the field value, as there is no way to do it through the public API for file fields.
             $fieldReflection = new \ReflectionObject($field);
-            $nodeReflection  = $fieldReflection->getProperty('node');
             $valueReflection = $fieldReflection->getProperty('value');
 
-            $nodeReflection->setAccessible(true);
             $valueReflection->setAccessible(true);
 
-            $isIgnoredField = $field instanceof InputFormField &&
-                in_array($nodeReflection->getValue($field)->getAttribute('type'), array('submit', 'button', 'image'), true);
-
-            if (!$isIgnoredField) {
-                $valueReflection->setValue($to[$name], $valueReflection->getValue($field));
-            }
+            $valueReflection->setValue($to[$name], $valueReflection->getValue($field));
         }
     }
 
