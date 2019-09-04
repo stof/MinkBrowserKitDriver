@@ -588,7 +588,7 @@ class BrowserKitDriver extends CoreDriver
 
         $replacement = ($this->removeHostFromUrl ? '' : '$1') . ($this->removeScriptFromUrl ? '' : '$2');
 
-        return preg_replace('#(https?\://[^/]+)(/[^/\.]+\.php)?#', $replacement, $url);
+        return preg_replace('#(https?://[^/]+)(/[^/.]+\.php)?#', $replacement, $url);
     }
 
     /**
